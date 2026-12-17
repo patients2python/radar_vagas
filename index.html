@@ -71,37 +71,129 @@ article .meta{font-size:15px;margin:0 0 10px;color:var(--mute)}
 .contato .redes b{font-weight:600;min-width:11ch}
 .contato .redes a{color:inherit;overflow-wrap:anywhere}
 @media(max-width:820px){.contato .redes{grid-template-columns:minmax(0,1fr)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.intro h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin:14px 0 14px}
+.intro .apres{color:#dcdcd5;font-size:17px;margin:0 0 20px;max-width:56ch}
+.cont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cont div{border:1px solid #33332f;border-radius:6px;padding:12px 14px}
+.cont b{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--lime)}
+.cont span{display:block;margin-top:6px;color:#cfd0c8;font-size:14px;line-height:1.3}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:#cfd0c8}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.radar{margin:0;width:100%;max-width:440px;justify-self:center}
+.radar svg{display:block;width:100%;height:auto}
+.radar figcaption{font-size:13px;color:#b9bab2;margin-top:6px;text-align:center}
+.radar .anel{fill:none;stroke:#f3f3ee;stroke-opacity:.16;stroke-dasharray:3 5}
+.radar .borda{fill:#161615;stroke:#f3f3ee;stroke-opacity:.28}
+.radar .eixo{stroke:#f3f3ee;stroke-opacity:.12}
+.radar text{fill:#cfd0c8;font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#161615;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.radar .p{fill:#8a8b83;stroke:#0f0f0f;stroke-width:1.5}
+.radar .p.hoje{fill:var(--lime)}
+.radar .p.sem{fill:#161615;stroke:#cfd0c8;stroke-width:1.5}
+.radar .p.sem.hoje{stroke:var(--lime)}
+.radar a{cursor:pointer}
+.radar a:hover .p,.radar a:focus .p{stroke:#fff;stroke-width:2.5}
+.radar a:focus{outline:none}
+.varredura{transform-origin:200px 200px;animation:gira 10s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.varredura{display:none}}
+.sep{color:#b9bab2;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-top:1px solid #33332f;padding-top:14px;margin-bottom:6px}
+.lead h2{font-size:clamp(24px,3vw,36px);font-weight:700;margin:14px 0 12px}
+.lead .quem{color:#cfd0c8;margin:0 0 10px}
+.lead .agenda span{color:#b9bab2}
+.panorama{background:var(--soft)}
+.paineis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.paineis h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.paineis .nota{font-size:13px;color:var(--mute);margin:8px 0 0}
+.barras{list-style:none;margin:0;padding:0}
+.barra{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2em;gap:10px;align-items:center;width:100%;min-height:36px;padding:4px 6px;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.barra .rot{font-size:14px;font-weight:400;color:inherit;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilho{height:12px;background:var(--rule);border-radius:2px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--ink)}
+.barra b,.dia b{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.barra:hover,.dia:hover{background:var(--rule)}
+.barra[aria-pressed=true],.dia[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.barra[aria-pressed=true] .trilho i,.dia[aria-pressed=true] .col i{background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink)}
+.dias{display:flex;align-items:stretch;gap:4px;height:190px}
+.dia{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;cursor:pointer}
+.dia .col{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
+.dia .col i{display:block;width:100%;min-height:3px;background:var(--ink);border-radius:2px 2px 0 0}
+.dia .d{font-size:12px;color:var(--mute);line-height:1.25;text-align:center}
+.chip{font:inherit;font-size:14px;min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip span{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.75}
+article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft);transition:background .4s}
+[hidden]{display:none!important}
+@media(max-width:820px){.intro,.paineis{grid-template-columns:minmax(0,1fr)}}
+.ferramentas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:0 0 16px}
+.ferramentas label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.ferramentas .busca{flex:1 1 320px}
+.ferramentas input,.ferramentas select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;min-height:42px;padding:8px 12px}
+.contagem{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 6px;font-size:15px;color:var(--mute)}
+.contagem button{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.contagem .chip{text-decoration:none;font-size:13px;min-height:32px;padding:4px 12px;border:1px solid var(--ink);border-radius:999px}
+.lead .tag.alt{border-color:#55564f}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="mast"><b>Radar de vagas em saúde e dados</b><span id="atualizado">Atualizado toda semana</span></div>
-    <div class="lead">
+    <div class="intro">
       <div>
         <span class="tag">Vagas abertas</span>
         <h1>Vagas para quem trabalha com dados em saúde, epidemiologia e gestão em saúde</h1>
-        <p>Empregos, consultorias e trabalhos por hora no Brasil e no exterior, cada um com resumo curto, modelo de trabalho, o que a vaga pede e o link para se candidatar.</p>
-        <p class="src">Vagas fecham sem aviso. Confira sempre na página da vaga antes de se candidatar.</p>
+        <p class="apres">Empregos, consultorias e trabalhos por hora no Brasil e no exterior, cada um com resumo curto, modelo de trabalho, o que a vaga pede e o link para se candidatar.</p>
+        <div class="cont" id="contadores">
+          <div><b>-</b><span>vagas abertas agora</span></div>
+          <div><b>-</b><span>são remotas</span></div>
+          <div><b>-</b><span>são no exterior</span></div>
+          <div><b>-</b><span>entraram nos últimos 7 dias</span></div>
+        </div>
+        <div class="leg">
+          <span><i style="background:var(--lime)"></i>Entrou nos últimos 7 dias</span>
+          <span><i style="background:#8a8b83"></i>Entrou antes</span>
+          <span><i style="background:transparent;border:2px solid #f3f3ee;box-sizing:border-box"></i>Ponto maior: tem prazo</span>
+        </div>
       </div>
-      <div class="fig" id="resumo">
-        <div class="n" id="total">&nbsp;</div>
-        <div class="l" id="total-rotulo">carregando as vagas abertas</div>
-        <div id="destaque"></div>
-      </div>
+      <figure class="radar">
+        <svg id="radar" viewBox="0 0 400 400" role="group" aria-label="Radar de vagas: cada ponto é uma vaga aberta; quanto mais perto do centro, mais recente a vaga"></svg>
+        <figcaption>Cada ponto é uma vaga, agrupada por modelo de trabalho (remoto, híbrido, presencial). Quanto mais perto do centro, mais recente a vaga. Toque num ponto para ver a vaga.</figcaption>
+      </figure>
     </div>
+    <div class="sep" id="sep-lead">Próximo prazo</div>
+    <div class="lead" id="lead"></div>
+    <p class="src">Vagas fecham sem aviso. Confira sempre na página da vaga antes de se candidatar.</p>
   </div>
 </header>
 
 <main>
+  <section class="band sec panorama" id="panorama">
+    <div class="wrap">
+      <h2>Panorama</h2>
+      <p class="sub" id="pan-sub">Números das vagas abertas agora. Toque numa barra para ver só aquelas.</p>
+      <div class="paineis">
+        <div><h3>Por modelo de trabalho</h3><ul class="barras" id="pan-modelo"></ul></div>
+        <div><h3>Por organização</h3><ul class="barras" id="pan-org"></ul><p class="nota" id="pan-org-nota"></p></div>
+        <div><h3>Vagas por semana de entrada</h3><div class="dias" id="pan-semana"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band sec" id="abertas">
     <div class="wrap">
       <h2>Abertas agora</h2>
       <p class="sub">Primeiro as que têm prazo, do mais próximo para o mais distante, depois as mais recentes. Vagas sem prazo saem da lista 45 dias depois de entrar.</p>
+      <div class="ferramentas">
+        <label class="busca" for="busca">Buscar<input type="search" id="busca" placeholder="Cargo, organização, local, idioma ou requisito" autocomplete="off"></label>
+        <label for="ordem">Ordenar por<select id="ordem"><option value="prazo">Prazo primeiro</option><option value="recentes">Entrada mais recente</option></select></label>
+      </div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar vagas">
         <div class="grupo" id="f-onde" role="group" aria-label="Onde"></div>
         <div class="grupo" id="f-modelo" role="group" aria-label="Modelo de trabalho"></div>
       </div>
+      <p class="contagem" aria-live="polite"><span id="contagem"></span><button type="button" class="chip" id="tira-org" aria-pressed="true" title="Tirar o filtro de organização" hidden></button><button type="button" class="chip" id="tira-semana" aria-pressed="true" title="Tirar o filtro de semana" hidden></button><button type="button" id="limpar" hidden>Limpar filtros</button></p>
       <div class="grid" id="lista"></div>
     </div>
   </section>
@@ -128,12 +220,16 @@ article .meta{font-size:15px;margin:0 0 10px;color:var(--mute)}
           <p>Cada vaga tem um resumo com palavras próprias, o modelo de trabalho, o tipo de contrato, o idioma, o que a vaga pede e o link para a página original. Quando algo não foi confirmado, a vaga diz "a confirmar".</p>
         </article>
         <article>
+          <h3>Como ler</h3>
+          <p>No radar do topo, cada ponto é uma vaga aberta, agrupada por modelo de trabalho. Quanto mais perto do centro, mais recente a vaga. Os pontos verdes entraram nos últimos 7 dias e os maiores têm prazo. O Panorama mostra quantas há por modelo, por organização e por semana de entrada, e cada barra filtra a lista.</p>
+        </article>
+        <article>
           <h3>Quem faz</h3>
           <p>A busca e os resumos são feitos com apoio de inteligência artificial (Claude), com curadoria da Patients2Python.</p>
         </article>
         <article>
           <h3>Veja também</h3>
-          <p>O <a href="https://patients2python.github.io/editais/">Radar de editais</a>, com fomento e chamadas abertas, e o <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>.</p>
+          <p>O <a href="https://patients2python.github.io/editais/">Radar de editais</a>, com fomento e chamadas abertas; o <a href="https://patients2python.github.io/artigos/">Radar de artigos</a>, com artigos científicos novos sobre atenção primária; e o <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>.</p>
         </article>
       </div>
     </div>
@@ -653,16 +749,33 @@ article .meta{font-size:15px;margin:0 0 10px;color:var(--mute)}
     } finally { clearTimeout(tm); }
   };
 
-  let todas = [], fOnde = '', fModelo = '';
+  const $ = id => document.getElementById(id);
+  const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const semAcento = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const ehNova = e => Boolean(e.entrada) && diasAte(e.entrada) > -DIAS_NOVO;
+  const orgDe = e => e.organizacao || 'Não informada';
+  const ddmm = iso => { const [, m, d] = String(iso).split('-'); return d && m ? `${d}/${m}` : esc(iso); };
+  // Segunda-feira da semana em que a vaga entrou, em AAAA-MM-DD.
+  const semanaDe = e => {
+    if (!e.entrada) return 'sem';
+    const t = Date.parse(e.entrada + 'T12:00:00Z');
+    const dow = (new Date(t).getUTCDay() + 6) % 7;
+    return new Date(t - dow * 86400000).toISOString().slice(0, 10);
+  };
+  const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const ORDEM_MODELOS = [...MODELOS, 'A confirmar'];
+
+  let todas = [];
+  const estado = {onde: '', modelo: '', org: '', semana: '', q: '', ordem: 'prazo'};
 
   const cartao = e => {
-    const novo = e.entrada && diasAte(e.entrada) > -DIAS_NOVO ? '<span class="tag novo">Nova</span>' : '';
+    const novo = ehNova(e) ? '<span class="tag novo">Nova</span>' : '';
     const prazo = e.prazo
       ? `<p class="prazo"><span>Prazo</span> <b>${curta(e.prazo)}</b> <span class="falta${diasAte(e.prazo) <= 7 ? ' perto' : ''}">${falta(e.prazo)}</span></p>`
       : '';
     const meta = [e.local, e.contrato, e.idioma].filter(Boolean).map(esc).join(' · ');
     return `
-      <article>
+      <article id="${esc(e.id)}">
         <span class="tag">${esc(e.modelo)}</span> <span class="tag alt">${esc(e.onde)}</span>${novo}
         <h3>${esc(e.titulo)}</h3>
         ${e.organizacao ? `<p class="quem">${esc(e.organizacao)}</p>` : ''}
@@ -675,43 +788,213 @@ article .meta{font-size:15px;margin:0 0 10px;color:var(--mute)}
   };
 
   const botoes = (id, rotulo, valores, atual, chave) => {
-    const el = document.getElementById(id);
-    el.innerHTML = `<span class="rot">${rotulo}</span>` + [['', 'Todas'], ...valores.map(v => [v, v])]
+    $(id).innerHTML = `<span class="rot">${rotulo}</span>` + [['', 'Todas'], ...valores.map(v => [v, v])]
       .map(([v, r]) => `<button type="button" data-${chave}="${esc(v)}" aria-pressed="${String(v === atual)}">${esc(r)}</button>`).join('');
   };
 
+  const contar = (lista, f) => {
+    const m = new Map();
+    for (const x of lista) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); }
+    return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'pt-BR'));
+  };
+
+  const filtrar = () => {
+    const termos = semAcento(estado.q).split(/\s+/).filter(Boolean);
+    let lista = todas.filter(e => (!estado.onde || e.onde === estado.onde) && (!estado.modelo || e.modelo === estado.modelo)
+      && (!estado.org || orgDe(e) === estado.org) && (!estado.semana || semanaDe(e) === estado.semana)
+      && termos.every(t => e.busca.includes(t)));
+    if (estado.ordem === 'recentes') lista = [...lista].sort((a, b) => (b.entrada || '').localeCompare(a.entrada || '') || a.titulo.localeCompare(b.titulo, 'pt-BR'));
+    return {lista, filtrando: Boolean(estado.onde || estado.modelo || estado.org || estado.semana || termos.length)};
+  };
+
+  const desenharContadores = () => {
+    const remotas = todas.filter(e => e.modelo === 'Remoto').length;
+    const fora = todas.filter(e => e.onde === 'Exterior').length;
+    const novas = todas.filter(ehNova).length;
+    const c = [
+      [todas.length, todas.length === 1 ? 'vaga aberta agora' : 'vagas abertas agora'],
+      [remotas, remotas === 1 ? 'é remota' : 'são remotas'],
+      [fora, fora === 1 ? 'é no exterior' : 'são no exterior'],
+      [novas, novas === 1 ? 'entrou nos últimos 7 dias' : 'entraram nos últimos 7 dias']
+    ];
+    $('contadores').innerHTML = c.map(([n, r]) => `<div><b>${n}</b><span>${esc(r)}</span></div>`).join('');
+  };
+
+  // Radar: o centro é hoje; a distância é há quanto tempo a vaga entrou; o ângulo agrupa por modelo de trabalho.
+  const desenharRadar = () => {
+    const C = 200, R = 178, R0 = 16, DMAX = DIAS_VALIDADE;
+    const raio = d => R0 + (R - 8 - R0) * Math.min(1, Math.sqrt(Math.max(0, d) / DMAX));
+    const ordemM = m => ORDEM_MODELOS.indexOf(m);
+    const itens = todas.slice().sort((a, b) => ordemM(a.modelo) - ordemM(b.modelo) || (b.entrada || '').localeCompare(a.entrada || ''));
+    const n = itens.length;
+    const ang = Math.PI / 180, a0 = -60 * ang, a1 = a0 + 34 * ang;
+    let rotulos = '';
+    let s = `<circle class="borda" cx="${C}" cy="${C}" r="${R}"/>
+      <line class="eixo" x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}"/><line class="eixo" x1="${C}" y1="${C - R}" x2="${C}" y2="${C + R}"/>`;
+    for (const [d, rot] of [[7, '7 dias'], [14, '14 dias'], [30, '30 dias'], [DMAX, DMAX + ' dias']]) {
+      const r = raio(d);
+      s += `<circle class="anel" cx="${C}" cy="${C}" r="${r.toFixed(1)}"/>`;
+      rotulos += `<text x="${C + 4}" y="${(C - r - 3).toFixed(1)}">${rot}</text>`;
+    }
+    s += `<g class="varredura"><path d="M${C} ${C} L${(C + R * Math.cos(a0)).toFixed(1)} ${(C + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(C + R * Math.cos(a1)).toFixed(1)} ${(C + R * Math.sin(a1)).toFixed(1)} Z" fill="#c4d84e" fill-opacity=".10"/><line x1="${C}" y1="${C}" x2="${(C + R * Math.cos(a1)).toFixed(1)}" y2="${(C + R * Math.sin(a1)).toFixed(1)}" stroke="#c4d84e" stroke-opacity=".55"/></g>`;
+    const pontos = itens.map((x, i) => {
+      const a = -Math.PI / 2 + (i + 0.5) / n * 2 * Math.PI;
+      const r = raio(x.entrada ? -diasAte(x.entrada) : DMAX);
+      return {x, cx: C + r * Math.cos(a), cy: C + r * Math.sin(a)};
+    }).sort((p, q) => Number(ehNova(p.x)) - Number(ehNova(q.x)));
+    for (const {x, cx, cy} of pontos) {
+      const idade = x.entrada ? -diasAte(x.entrada) : null;
+      const quando = idade === null ? 'sem data de entrada' : idade <= 0 ? 'entrou hoje' : `entrou há ${pl(idade, 'dia', 'dias')}`;
+      const pz = x.prazo ? `, prazo ${curta(x.prazo)}` : '';
+      s += `<a href="#${esc(x.id)}" class="ponto" data-id="${esc(x.id)}"><title>${esc(x.modelo)}, ${esc(x.onde)}: ${esc(x.titulo)} (${quando}${pz})</title><circle class="p${ehNova(x) ? ' hoje' : ''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${x.prazo ? 8 : 5.5}"/></a>`;
+    }
+    s += `<circle cx="${C}" cy="${C}" r="3.5" fill="#c4d84e"/>${rotulos}`;
+    $('radar').innerHTML = s;
+  };
+
+  // Destaque do topo: a vaga com o prazo mais próximo, quando alguma tem prazo.
+  const desenharLead = () => {
+    const prox = todas.find(e => e.prazo);
+    $('sep-lead').hidden = $('lead').hidden = !prox;
+    if (!prox) return;
+    const n = diasAte(prox.prazo);
+    const meta = [prox.local, prox.contrato, prox.idioma].filter(Boolean).map(esc).join(' · ');
+    $('lead').innerHTML = `
+      <div>
+        <span class="tag">${esc(prox.modelo)}</span> <span class="tag alt">${esc(prox.onde)}</span>${ehNova(prox) ? '<span class="tag novo">Nova</span>' : ''}
+        <h2>${esc(prox.titulo)}</h2>
+        ${prox.organizacao ? `<p class="quem">${esc(prox.organizacao)}${meta ? ' · ' + meta : ''}</p>` : ''}
+        <p>${esc(prox.resumo)}</p>
+        <p class="src"><a href="${link(prox.link)}" rel="noopener">Ver a vaga</a></p>
+      </div>
+      <div class="fig">
+        <div class="n">${n === 0 ? 'Hoje' : n}</div>
+        <div class="l">${n === 0 ? 'é o último dia' : n === 1 ? 'dia até o prazo' : 'dias até o prazo'}, ${dia(prox.prazo)}</div>
+        ${prox.requisitos ? `<h3>O que a vaga pede</h3><p>${esc(prox.requisitos)}</p>` : ''}
+      </div>`;
+  };
+
+  const barrasH = (alvo, notaId, pares, tipo, ativo, max = 8) => {
+    const topo = Math.max(1, ...pares.map(p => p[1]));
+    $(alvo).innerHTML = pares.slice(0, max).map(([nome, v]) => `
+      <li><button type="button" class="barra" data-${tipo}="${esc(nome)}" aria-pressed="${nome === ativo}" title="${esc(nome)}: ${pl(v, 'vaga', 'vagas')}">
+        <span class="rot">${esc(nome)}</span><span class="trilho"><i style="width:${(v / topo * 100).toFixed(1)}%"></i></span><b>${v}</b>
+      </button></li>`).join('');
+    const resto = pares.length - max;
+    if (notaId) $(notaId).textContent = resto > 0 ? `E mais ${pl(resto, 'outra', 'outras')} com menos vagas. Use a busca abaixo para achar.` : '';
+  };
+
+  // Panorama: números das vagas abertas. Tocar numa barra filtra a lista.
+  const desenharPanorama = () => {
+    $('pan-sub').textContent = `Números das ${pl(todas.length, 'vaga aberta', 'vagas abertas')} agora. Toque numa barra para ver só aquelas.`;
+    const porModelo = ORDEM_MODELOS.map(m => [m, todas.filter(e => e.modelo === m).length]).filter(p => p[1]);
+    barrasH('pan-modelo', '', porModelo, 'modelo', estado.modelo);
+    barrasH('pan-org', 'pan-org-nota', contar(todas, orgDe), 'org', estado.org);
+    const porSem = contar(todas.filter(e => e.entrada), semanaDe).sort((a, b) => a[0].localeCompare(b[0]));
+    const topo = Math.max(1, ...porSem.map(p => p[1]));
+    $('pan-semana').innerHTML = porSem.map(([k, v]) => `
+      <button type="button" class="dia" data-semana="${esc(k)}" aria-pressed="${estado.semana === k}" title="Semana de ${curta(k)}: ${pl(v, 'vaga', 'vagas')}">
+        <b>${v}</b><span class="col"><i style="height:${(v / topo * 100).toFixed(1)}%"></i></span><span class="d">sem.<br>${ddmm(k)}</span>
+      </button>`).join('');
+  };
+
+  const gravarUrl = () => {
+    const p = new URLSearchParams();
+    if (estado.onde) p.set('onde', estado.onde);
+    if (estado.modelo) p.set('modelo', estado.modelo);
+    if (estado.org) p.set('quem', estado.org);
+    if (estado.semana) p.set('semana', estado.semana);
+    if (estado.q.trim()) p.set('busca', estado.q.trim());
+    if (estado.ordem !== 'prazo') p.set('ordem', estado.ordem);
+    const q = p.toString();
+    try { history.replaceState(null, '', (q ? '?' + q : location.pathname) + location.hash); } catch (e) { /* sem histórico */ }
+  };
+  const lerUrl = () => {
+    const p = new URLSearchParams(location.search);
+    estado.onde = p.get('onde') || '';
+    estado.modelo = p.get('modelo') || '';
+    estado.org = p.get('quem') || '';
+    estado.semana = p.get('semana') || '';
+    estado.q = p.get('busca') || '';
+    estado.ordem = p.get('ordem') === 'recentes' ? 'recentes' : 'prazo';
+  };
+
   const desenharLista = () => {
-    const lista = todas.filter(e => (!fOnde || e.onde === fOnde) && (!fModelo || e.modelo === fModelo));
-    document.getElementById('lista').innerHTML = lista.length
+    const {lista, filtrando} = filtrar();
+    $('lista').innerHTML = lista.length
       ? lista.map(cartao).join('')
-      : '<p class="vazio">Nenhuma vaga com esse filtro neste momento. A lista recebe vagas novas toda semana.</p>';
+      : filtrando
+        ? '<p class="vazio">Nenhuma vaga com esses filtros. Tente outra palavra ou limpe os filtros.</p>'
+        : '<p class="vazio">Nenhuma vaga aberta neste momento. A lista recebe vagas novas toda semana.</p>';
     const ondes = [...new Set(todas.map(e => e.onde))].sort();
-    const modelos = [...MODELOS, 'A confirmar'].filter(m => todas.some(e => e.modelo === m));
-    botoes('f-onde', 'Onde', ondes, fOnde, 'onde');
-    botoes('f-modelo', 'Modelo', modelos, fModelo, 'modelo');
+    const modelos = ORDEM_MODELOS.filter(m => todas.some(e => e.modelo === m));
+    botoes('f-onde', 'Onde', ondes, estado.onde, 'onde');
+    botoes('f-modelo', 'Modelo', modelos, estado.modelo, 'modelo');
+    $('contagem').textContent = filtrando ? `Mostrando ${lista.length} de ${pl(todas.length, 'vaga', 'vagas')}` : pl(lista.length, 'vaga aberta', 'vagas abertas');
+    $('tira-org').hidden = !estado.org;
+    $('tira-org').innerHTML = `Organização: ${esc(estado.org)}<span>×</span>`;
+    $('tira-semana').hidden = !estado.semana;
+    $('tira-semana').innerHTML = `Entrou na semana de ${ddmm(estado.semana)}<span>×</span>`;
+    $('limpar').hidden = !filtrando;
+    $('busca').value = estado.q;
+    $('ordem').value = estado.ordem;
+    desenharPanorama();
+    gravarUrl();
   };
 
   const desenhar = vs => {
-    todas = vs;
-    document.getElementById('total').textContent = String(vs.length);
-    document.getElementById('total-rotulo').textContent = vs.length === 1 ? 'vaga aberta agora' : 'vagas abertas agora';
-    const remotas = vs.filter(e => e.modelo === 'Remoto').length;
-    const prox = vs.find(e => e.prazo);
-    document.getElementById('destaque').innerHTML =
-      `<h3>${remotas} ${remotas === 1 ? 'é remota' : 'são remotas'}</h3>` +
-      (prox ? `<p>Próximo prazo: ${dia(prox.prazo)}, <a href="#abertas">${esc(prox.titulo)}</a></p>` : '');
-    const ultima = vs.map(e => e.entrada).filter(Boolean).sort().pop();
-    if (ultima) document.getElementById('atualizado').textContent = 'Última inclusão em ' + dia(ultima);
+    todas = vs.map((e, i) => ({...e, id: 'vaga-' + (i + 1), busca: semAcento([e.titulo, e.organizacao, e.onde, e.modelo, e.local, e.contrato, e.idioma, e.resumo, e.requisitos].join(' '))}));
+    if (estado.org && !todas.some(e => orgDe(e) === estado.org)) estado.org = '';
+    if (estado.semana && !todas.some(e => semanaDe(e) === estado.semana)) estado.semana = '';
+    const ultima = todas.map(e => e.entrada).filter(Boolean).sort().pop();
+    if (ultima) $('atualizado').textContent = 'Última inclusão em ' + dia(ultima);
+    desenharContadores();
+    desenharRadar();
+    desenharLead();
     desenharLista();
   };
 
-  document.getElementById('filtros').addEventListener('click', ev => {
+  const irParaLista = () => $('abertas').scrollIntoView({behavior: suave(), block: 'start'});
+  const limparFiltros = () => Object.assign(estado, {onde: '', modelo: '', org: '', semana: '', q: ''});
+  // Abre uma vaga vinda do radar: se os filtros a escondem, limpa os filtros antes.
+  const abrir = id => {
+    if (!todas.some(e => e.id === id)) return;
+    if (!filtrar().lista.some(e => e.id === id)) { limparFiltros(); desenharLista(); }
+    const el = $(id);
+    if (!el) return;
+    el.scrollIntoView({behavior: suave(), block: 'center'});
+    el.classList.add('realce');
+    setTimeout(() => el.classList.remove('realce'), 2200);
+  };
+
+  $('filtros').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
-    if ('onde' in b.dataset) fOnde = b.dataset.onde || '';
-    if ('modelo' in b.dataset) fModelo = b.dataset.modelo || '';
+    if ('onde' in b.dataset) estado.onde = b.dataset.onde || '';
+    if ('modelo' in b.dataset) estado.modelo = b.dataset.modelo || '';
     desenharLista();
   });
+  $('busca').addEventListener('input', ev => { estado.q = ev.target.value; desenharLista(); });
+  $('ordem').addEventListener('change', ev => { estado.ordem = ev.target.value; desenharLista(); });
+  $('limpar').addEventListener('click', () => { limparFiltros(); desenharLista(); });
+  $('tira-org').addEventListener('click', () => { estado.org = ''; desenharLista(); });
+  $('tira-semana').addEventListener('click', () => { estado.semana = ''; desenharLista(); });
+  $('panorama').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if ('modelo' in b.dataset) estado.modelo = estado.modelo === b.dataset.modelo ? '' : b.dataset.modelo;
+    if ('org' in b.dataset) estado.org = estado.org === b.dataset.org ? '' : b.dataset.org;
+    if ('semana' in b.dataset) estado.semana = estado.semana === b.dataset.semana ? '' : b.dataset.semana;
+    desenharLista();
+    irParaLista();
+  });
+  $('radar').addEventListener('click', ev => {
+    const a = ev.target.closest('a.ponto');
+    if (!a) return;
+    ev.preventDefault();
+    abrir(a.dataset.id);
+  });
+  lerUrl();
 
   // Reserva: as vagas gravadas nesta página, usadas se a planilha não responder.
   let reserva = [];
